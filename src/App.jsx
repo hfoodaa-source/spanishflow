@@ -743,7 +743,8 @@ function Lessons({ progress, setProgress, setView, setSelectedUnit }) {
             : <div style={{display:"flex",flexDirection:"column",gap:10}}>
                 {data.units.map((u,i)=>{
                   const done = progress.unitsComplete?.includes(u.id);
-                  const locked = lvl!=="A1" && !progress.levelsComplete?.includes(Object.keys(CURRICULUM)[Object.keys(CURRICULUM).indexOf(lvl)-1]));
+                  const prevLvl = Object.keys(CURRICULUM)[Object.keys(CURRICULUM).indexOf(lvl)-1];
+                  const locked = lvl!=="A1" && !(progress.levelsComplete||[]).includes(prevLvl);
                   return (
                     <div key={u.id} onClick={()=>{ if(!locked){setSelectedUnit(u);setView("lesson");} }}
                       style={{background:C.surface,border:`2px solid ${done?data.color+"44":C.border}`,borderRadius:12,padding:"16px 20px",cursor:locked?"not-allowed":"pointer",opacity:locked?0.5:1,display:"flex",justifyContent:"space-between",alignItems:"center"}}>
@@ -962,7 +963,7 @@ function LessonViewer({ unit, progress, setProgress, setView }) {
               return (
                 <div key={i} style={{display:"flex",justifyContent:"space-between",padding:"8px 0",borderBottom:`1px solid ${C.border}`,fontSize:13}}>
                   <span style={{color:C.textMuted}}>{i+1}. {q.q.slice(0,40)}…</span>
-                  <span style={{color:correct?C.green:C.redSoft,fontWeight:700}}>{correct?"✓":✗ ${q.options[q.answer]}}</span>
+                  <span style={{color:correct?C.green:C.redSoft,fontWeight:700}}>{correct?"✓":`✗ ${q.options[q.answer]}`}</span>
                 </div>
               );
             })}
